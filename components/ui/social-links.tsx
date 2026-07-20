@@ -34,9 +34,15 @@ const socials = [
   },
 ];
 
-export function SocialLinks({ className }: { className?: string }) {
+export function SocialLinks({
+  className,
+  showLabels = false,
+}: {
+  className?: string;
+  showLabels?: boolean;
+}) {
   return (
-    <div className={cx("flex items-center gap-3", className)}>
+    <div className={cx("flex flex-wrap items-center gap-3", className)}>
       {socials.map(({ name, href, icon: Icon }) => (
         <a
           key={name}
@@ -44,9 +50,13 @@ export function SocialLinks({ className }: { className?: string }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Visit Henna Heaven 47 on ${name}`}
-          className="grid size-11 place-items-center rounded-full border border-[color:var(--border)] bg-white/45 text-[color:var(--primary)] transition hover:-translate-y-1 hover:border-[color:var(--accent)] hover:bg-[color:var(--cream)]"
+          className={cx(
+            "group inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[color:var(--border)] bg-white/45 text-[color:var(--primary)] transition hover:-translate-y-1 hover:border-[color:var(--accent)] hover:bg-[color:var(--cream)]",
+            showLabels ? "px-4" : "size-11",
+          )}
         >
-          {Icon}
+          <span className="transition duration-300 group-hover:scale-105">{Icon}</span>
+          {showLabels && <span className="text-sm font-bold">{name}</span>}
         </a>
       ))}
     </div>

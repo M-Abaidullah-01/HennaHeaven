@@ -11,6 +11,7 @@ import { cx } from "@/lib/utils";
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("#home");
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -18,6 +19,28 @@ export function Header() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sections = siteConfig.navigation
+      .map((item) => document.querySelector(item.href))
+      .filter((section): section is Element => section instanceof Element);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (visible?.target.id) {
+          setActiveSection(`#${visible.target.id}`);
+        }
+      },
+      { rootMargin: "-35% 0px -50% 0px", threshold: [0.1, 0.35, 0.6] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -34,14 +57,18 @@ export function Header() {
       </div>
       <header
         className={cx(
-          "sticky top-0 z-50 transition-all duration-300",
+          "sticky top-0 z-50 transition-all duration-500",
           scrolled
-            ? "border-b border-[color:var(--border)] bg-[rgba(255,250,240,0.9)] py-3 shadow-sm backdrop-blur-xl"
-            : "bg-transparent py-5",
+            ? "border-b border-[color:var(--border)] bg-[rgba(255,250,240,0.92)] py-2 shadow-[0_12px_36px_rgba(18,53,44,0.08)] backdrop-blur-xl"
+            : "border-b border-transparent bg-[rgba(255,250,240,0.08)] py-4 backdrop-blur-[2px]",
         )}
       >
         <div className="container-shell flex items-center justify-between gap-6">
-          <a href="#home" aria-label="Go to home">
+          <a
+            href="#home"
+            aria-label="Go to home"
+            className={cx("transition-transform duration-500", scrolled && "scale-[0.96]")}
+          >
             <BrandMark className="hidden sm:inline-flex" />
             <BrandMark compact className="sm:hidden" />
           </a>
@@ -50,7 +77,12 @@ export function Header() {
               <a
                 key={item.href}
                 href={item.href}
-                className="text-sm font-bold text-[color:var(--primary)] transition hover:text-[color:var(--accent)]"
+                aria-current={activeSection === item.href ? "page" : undefined}
+                className={cx(
+                  "relative inline-flex min-h-11 items-center text-sm font-bold text-[color:var(--primary)] transition hover:text-[color:var(--accent)]",
+                  "after:absolute after:-bottom-2 after:left-0 after:h-px after:bg-[color:var(--accent)] after:transition-all after:duration-300",
+                  activeSection === item.href ? "after:w-full" : "after:w-0",
+                )}
               >
                 {item.label}
               </a>

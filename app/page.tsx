@@ -4,12 +4,14 @@ import { Header } from "@/components/header";
 import { BotanicalDivider } from "@/components/ornaments";
 import { PortfolioGallery } from "@/components/sections/portfolio-gallery";
 import { BrandMark } from "@/components/ui/brand-mark";
+import { ImageReveal, SoftFloat } from "@/components/ui/motion-elements";
 import { PageLoader } from "@/components/ui/page-loader";
 import { Reveal } from "@/components/ui/reveal";
 import { SocialLinks } from "@/components/ui/social-links";
 import { WhatsAppLink } from "@/components/ui/whatsapp-link";
 import { services } from "@/data/services";
 import { siteConfig } from "@/lib/site-config";
+import { cx } from "@/lib/utils";
 
 export default function Home() {
   return (
@@ -35,11 +37,13 @@ export default function Home() {
 function HeroSection() {
   return (
     <section id="home" className="relative -mt-[70px] overflow-hidden pb-20 pt-24 sm:pt-28 lg:min-h-[840px] lg:pb-24 lg:pt-32">
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(145deg,rgba(247,237,220,0.96),rgba(255,250,240,0.78)_46%,rgba(29,75,61,0.16))]" />
-      <div className="container-shell grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr]">
-        <Reveal className="relative z-10 pt-4 lg:pt-10">
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(145deg,rgba(247,237,220,0.98),rgba(255,250,240,0.8)_42%,rgba(29,75,61,0.18))]" />
+      <div className="absolute left-0 top-24 -z-10 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full border border-[rgba(184,151,98,0.18)]" aria-hidden="true" />
+      <div className="absolute right-[-8rem] top-20 -z-10 h-[42rem] w-[42rem] rounded-full bg-[radial-gradient(circle,rgba(216,195,153,0.22),transparent_64%)]" aria-hidden="true" />
+      <div className="container-shell grid items-center gap-10 sm:gap-12 lg:grid-cols-[0.92fr_1.08fr]">
+        <Reveal className="relative z-10 pt-2 lg:pt-8">
           <p className="eyebrow">Professional Henna Artist</p>
-          <h1 className="font-display mt-6 max-w-4xl text-[clamp(3.35rem,11vw,9.2rem)] font-semibold leading-[0.84] tracking-normal text-[color:var(--primary)]">
+          <h1 className="font-display mt-5 max-w-4xl text-[clamp(3.25rem,10.5vw,9.2rem)] font-semibold leading-[0.84] tracking-normal text-[color:var(--primary)]">
             Henna Heaven 47
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-8 text-[color:var(--muted)] sm:text-xl">
@@ -47,13 +51,13 @@ function HeroSection() {
             moments, events, Arabic-inspired looks and custom designs across
             Pakistan and the UAE.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <WhatsAppLink label="Book Your Henna" />
             <a href="#portfolio" className="premium-button button-secondary">
               Explore the Portfolio
             </a>
           </div>
-          <div className="mt-10 grid max-w-xl grid-cols-3 gap-3 border-y border-[color:var(--border)] py-5 text-sm text-[color:var(--muted)]">
+          <div className="mt-10 grid max-w-xl grid-cols-3 gap-3 border-y border-[color:var(--border)] bg-[rgba(255,250,240,0.34)] py-5 text-sm text-[color:var(--muted)]">
             <span><strong className="block font-display text-3xl text-[color:var(--primary)]">6</strong>years of artistry</span>
             <span><strong className="block font-display text-3xl text-[color:var(--primary)]">PK</strong>Pakistan</span>
             <span><strong className="block font-display text-3xl text-[color:var(--primary)]">UAE</strong>available</span>
@@ -61,7 +65,7 @@ function HeroSection() {
         </Reveal>
 
         <Reveal delay={0.12} className="relative order-first min-h-[350px] sm:min-h-[460px] lg:order-none lg:min-h-[650px]">
-          <div className="absolute left-[8%] top-6 h-[78%] w-[58%] overflow-hidden arch-frame border border-white/80 bg-[color:var(--ivory)] shadow-[var(--shadow)]">
+          <ImageReveal float delay={0.18} className="absolute left-[5%] top-6 h-[78%] w-[60%] overflow-hidden arch-frame border border-white/80 bg-[color:var(--ivory)] shadow-[var(--shadow)]">
             <Image
               src="/henna3.jpg"
               alt="Detailed henna artwork used as the hero image."
@@ -70,8 +74,8 @@ function HeroSection() {
               sizes="(min-width: 1024px) 42vw, 80vw"
               className="object-cover"
             />
-          </div>
-          <div className="absolute bottom-0 right-0 h-[58%] w-[47%] overflow-hidden rounded-t-full rounded-b-[28px] border-[10px] border-[color:var(--cream)] bg-[color:var(--ivory)] shadow-[0_22px_55px_rgba(18,53,44,0.22)]">
+          </ImageReveal>
+          <ImageReveal delay={0.3} className="absolute bottom-0 right-0 h-[58%] w-[47%] overflow-hidden rounded-t-full rounded-b-[28px] border-[10px] border-[color:var(--cream)] bg-[color:var(--ivory)] shadow-[0_22px_55px_rgba(18,53,44,0.22)]">
             <Image
               src="/henna13.jpg"
               alt="Square henna portfolio artwork layered in the hero."
@@ -80,15 +84,15 @@ function HeroSection() {
               sizes="(min-width: 1024px) 27vw, 52vw"
               className="object-cover"
             />
-          </div>
-          <div className="pattern-panel absolute right-[9%] top-[8%] hidden size-28 place-items-center rounded-full border border-[color:var(--accent)] bg-[rgba(255,250,240,0.76)] text-center text-xs font-bold uppercase tracking-[0.16em] text-[color:var(--primary)] backdrop-blur sm:grid">
+          </ImageReveal>
+          <SoftFloat delay={0.4} className="pattern-panel absolute right-[9%] top-[8%] hidden size-28 place-items-center rounded-full border border-[color:var(--accent)] bg-[rgba(255,250,240,0.76)] text-center text-xs font-bold uppercase tracking-[0.16em] text-[color:var(--primary)] backdrop-blur sm:grid">
             By IFRA
-          </div>
-          <div className="absolute bottom-10 left-0 hidden max-w-[260px] rounded-[18px] border border-white/70 bg-[rgba(255,250,240,0.78)] p-5 text-sm leading-6 text-[color:var(--muted)] shadow-[0_18px_50px_rgba(18,53,44,0.14)] backdrop-blur-md sm:block">
+          </SoftFloat>
+          <SoftFloat delay={0.8} className="absolute bottom-10 left-0 hidden max-w-[260px] rounded-[18px] border border-white/70 bg-[rgba(255,250,240,0.78)] p-5 text-sm leading-6 text-[color:var(--muted)] shadow-[0_18px_50px_rgba(18,53,44,0.14)] backdrop-blur-md sm:block">
             <Sparkles className="mb-3 text-[color:var(--accent)]" size={20} />
             A calm, detail-led booking experience built around your date, design
             direction and occasion.
-          </div>
+          </SoftFloat>
         </Reveal>
       </div>
     </section>
@@ -104,7 +108,7 @@ function TrustSection() {
   ];
 
   return (
-    <section className="section-pad">
+    <section className="section-pad section-cream">
       <div className="container-shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
         <Reveal>
           <p className="eyebrow">Brand Introduction</p>
@@ -114,7 +118,7 @@ function TrustSection() {
         </Reveal>
         <Reveal delay={0.08} className="grid gap-6 sm:grid-cols-2">
           {items.map((item) => (
-            <div key={item} className="border-t border-[color:var(--border)] pt-5">
+            <div key={item} className="group border-t border-[color:var(--border)] pt-5 transition hover:border-[color:var(--accent)]">
               <p className="text-lg font-semibold text-[color:var(--primary)]">{item}</p>
             </div>
           ))}
@@ -130,7 +134,7 @@ function TrustSection() {
 
 function ServicesSection() {
   return (
-    <section id="services" className="section-pad overflow-hidden bg-[rgba(18,53,44,0.055)]">
+    <section id="services" className="section-pad section-ivory overflow-hidden">
       <div className="container-shell">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">Services</p>
@@ -138,21 +142,28 @@ function ServicesSection() {
             Occasion-led henna, composed with intention.
           </h2>
         </Reveal>
-        <div className="mt-16 grid gap-8">
+        <div className="mt-16 grid gap-10">
           {services.map((service, index) => (
             <Reveal key={service.title} delay={index * 0.04}>
-              <article className="grid items-center gap-7 border-t border-[color:var(--border)] pt-8 lg:grid-cols-[0.7fr_0.95fr_0.35fr]">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[24px] bg-[color:var(--ivory)] shadow-[0_16px_40px_rgba(18,53,44,0.12)] lg:aspect-[5/4]">
+              <article className="group grid items-center gap-7 border-t border-[color:var(--border)] pt-8 lg:grid-cols-[0.72fr_0.95fr_0.35fr]">
+                <div className={cx(
+                  "relative aspect-[4/5] overflow-hidden bg-[color:var(--ivory)] shadow-[0_16px_40px_rgba(18,53,44,0.12)] lg:aspect-[5/4]",
+                  index % 2 === 0 ? "rounded-t-full rounded-b-[24px]" : "rounded-t-[24px] rounded-b-full lg:order-2",
+                )}>
                   <Image
                     src={service.image}
                     alt={service.alt}
                     fill
                     sizes="(min-width: 1024px) 28vw, 100vw"
-                    className="object-cover"
+                    className="object-cover transition duration-700 group-hover:scale-[1.035]"
                   />
+                  <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(18,53,44,0.16))] opacity-0 transition duration-500 group-hover:opacity-100" />
                 </div>
-                <div>
-                  <span className="font-display text-4xl text-[color:var(--accent)]">{service.number}</span>
+                <div className={index % 2 === 0 ? "" : "lg:order-1"}>
+                  <span className="inline-flex items-center gap-4 font-display text-4xl text-[color:var(--accent)]">
+                    {service.number}
+                    <span className="h-px w-16 bg-[color:var(--accent)]/55 transition-all duration-500 group-hover:w-24" aria-hidden="true" />
+                  </span>
                   <h3 className="font-display mt-3 text-4xl font-semibold text-[color:var(--primary)] sm:text-5xl">
                     {service.title}
                   </h3>
@@ -160,7 +171,7 @@ function ServicesSection() {
                     {service.description}
                   </p>
                 </div>
-                <WhatsAppLink label="Check Availability" variant="secondary" className="justify-self-start lg:justify-self-end" />
+                <WhatsAppLink label="Check Availability" variant="secondary" className={cx("justify-self-start", index % 2 === 0 ? "lg:justify-self-end" : "lg:order-3 lg:justify-self-end")} />
               </article>
             </Reveal>
           ))}
@@ -278,15 +289,35 @@ function BookingJourney() {
 function SocialSection() {
   return (
     <section className="section-pad pattern-panel bg-[rgba(216,195,153,0.2)]">
-      <div className="container-shell relative z-10 grid gap-8 lg:grid-cols-[1fr_0.72fr] lg:items-center">
+      <div className="container-shell relative z-10 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
         <Reveal>
           <p className="eyebrow">Social Presence</p>
           <h2 className="font-display mt-4 max-w-3xl text-5xl font-semibold leading-none text-[color:var(--primary)] sm:text-7xl">
             Follow the latest pattern work and portfolio updates.
           </h2>
+          <p className="mt-6 max-w-xl text-lg leading-8 text-[color:var(--muted)]">
+            See portfolio moments, short-form design details and new henna work across the official Henna Heaven 47 channels.
+          </p>
+          <SocialLinks showLabels className="mt-8" />
         </Reveal>
-        <Reveal delay={0.08} className="lg:justify-self-end">
-          <SocialLinks />
+        <Reveal delay={0.08} className="grid w-full max-w-[500px] grid-cols-3 gap-3 lg:justify-self-end">
+          {["/henna4.jpg", "/henna14.jpg", "/henna15.jpg"].map((src, index) => (
+            <div
+              key={src}
+              className={cx(
+                "relative overflow-hidden rounded-t-full rounded-b-[18px] border border-white/65 bg-[color:var(--ivory)] shadow-[0_18px_45px_rgba(18,53,44,0.11)]",
+                index === 1 ? "mt-10 aspect-[3/4]" : "aspect-[3/4]",
+              )}
+            >
+              <Image
+                src={src}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 14vw, 30vw"
+                className="object-cover"
+              />
+            </div>
+          ))}
         </Reveal>
       </div>
     </section>
@@ -295,11 +326,13 @@ function SocialSection() {
 
 function FinalCta() {
   return (
-    <section className="section-pad">
-      <div className="container-shell relative overflow-hidden rounded-[28px] bg-[color:var(--primary)] px-6 py-14 text-[color:var(--cream)] sm:px-10 lg:px-16">
-        <div className="absolute right-0 top-0 h-full w-1/2 opacity-20">
-          <Image src="/henna16.jpg" alt="" fill sizes="50vw" className="object-cover" />
+    <section className="section-pad section-cream">
+      <div className="container-shell relative overflow-hidden rounded-[24px] bg-[color:var(--primary)] px-6 py-14 text-[color:var(--cream)] sm:px-10 lg:px-16">
+        <div className="absolute inset-y-0 right-0 hidden w-[48%] lg:block">
+          <Image src="/henna16.jpg" alt="" fill sizes="50vw" className="object-cover opacity-55 mix-blend-screen" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--primary)_0%,rgba(18,53,44,0.68)_36%,rgba(18,53,44,0.18)_100%)]" />
         </div>
+        <div className="absolute inset-0 opacity-[0.08] pattern-panel" aria-hidden="true" />
         <div className="relative z-10 max-w-2xl">
           <p className="eyebrow text-[color:var(--accent-soft)]">Reserve Your Date</p>
           <h2 className="font-display mt-4 text-5xl font-semibold leading-none sm:text-7xl">
@@ -324,8 +357,9 @@ function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[color:var(--border)] bg-[color:var(--cream)] py-12">
-      <div className="container-shell grid gap-10 lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
+    <footer className="border-t border-[color:var(--border)] bg-[color:var(--cream)] py-14">
+      <BotanicalDivider />
+      <div className="container-shell mt-12 grid gap-10 lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
         <div className="pt-1">
           <BrandMark variant="light" />
           <p className="mt-6 max-w-sm leading-7 text-[color:var(--muted)]">
@@ -333,14 +367,16 @@ function Footer() {
           </p>
         </div>
         <nav className="grid gap-3 text-sm font-bold text-[color:var(--primary)]" aria-label="Footer navigation">
+          <span className="eyebrow mb-2 text-[color:var(--muted)]">Explore</span>
           {siteConfig.navigation.map((item) => (
-            <a key={item.href} href={item.href} className="hover:text-[color:var(--accent)]">
+            <a key={item.href} href={item.href} className="inline-flex min-h-11 items-center hover:text-[color:var(--accent)]">
               {item.label}
             </a>
           ))}
         </nav>
         <div>
-          <SocialLinks />
+          <span className="eyebrow mb-4 block text-[color:var(--muted)]">Connect</span>
+          <SocialLinks showLabels />
           <div className="mt-6 flex flex-col gap-2 text-sm">
             <WhatsAppLink region="pakistan" label="WhatsApp Pakistan" variant="minimal" />
             <WhatsAppLink region="uae" label="WhatsApp UAE" variant="minimal" />

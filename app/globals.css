@@ -23,6 +23,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 104px;
   background: var(--background);
 }
 
@@ -79,6 +80,17 @@ a:focus-visible {
   margin-inline: auto;
 }
 
+.section-ivory {
+  background:
+    radial-gradient(circle at 86% 12%, rgba(216, 195, 153, 0.18), transparent 24rem),
+    linear-gradient(180deg, rgba(255, 250, 240, 0.76), rgba(247, 237, 220, 0.58));
+}
+
+.section-cream {
+  background:
+    linear-gradient(180deg, rgba(251, 246, 234, 0.55), rgba(255, 250, 240, 0.78));
+}
+
 .eyebrow {
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -125,11 +137,20 @@ a:focus-visible {
   border-radius: 999px;
   padding: 0 22px;
   font-weight: 750;
-  transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+  white-space: nowrap;
+  transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease, border-color 220ms ease;
 }
 
 .premium-button:hover {
   transform: translateY(-2px);
+}
+
+.premium-button svg:last-child {
+  transition: transform 220ms ease;
+}
+
+.premium-button:hover svg:last-child {
+  transform: translate(2px, -2px);
 }
 
 .button-primary {

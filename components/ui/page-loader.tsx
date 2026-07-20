@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { motionTimings } from "@/lib/motion";
 
 export function PageLoader() {
   const [visible, setVisible] = useState(true);
@@ -28,7 +29,7 @@ export function PageLoader() {
         className="grid w-[min(76vw,330px)] place-items-center"
         initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: 14 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.62, ease: motionTimings.ease }}
       >
         <Image
           src="/logo-dark.svg"
