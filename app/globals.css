@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbf6ea;
+  --foreground: #22201d;
+  --primary: #12352c;
+  --primary-2: #1d4b3d;
+  --accent: #b89762;
+  --accent-soft: #d8c399;
+  --cream: #fffaf0;
+  --ivory: #f7eddc;
+  --sand: #dfcfb1;
+  --muted: #756d62;
+  --border: rgba(34, 32, 29, 0.14);
+  --surface: rgba(255, 250, 240, 0.78);
+  --radius: 20px;
+  --shadow: 0 24px 80px rgba(18, 53, 44, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
+}
+
+body {
+  margin: 0;
+  color: var(--foreground);
+  background:
+    radial-gradient(circle at 8% 4%, rgba(216, 195, 153, 0.24), transparent 28rem),
+    linear-gradient(180deg, #fff8eb 0%, #fbf6ea 38%, #f6ecd8 100%);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  content: "";
+  opacity: 0.22;
+  background-image:
+    linear-gradient(rgba(18, 53, 44, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 53, 44, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: var(--cream);
+  background: var(--primary);
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.container-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.eyebrow {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary-2);
+}
+
+.ornament {
+  position: relative;
+}
+
+.ornament::after {
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  width: min(220px, 46vw);
+  height: 18px;
+  content: "";
+  transform: translateX(-50%);
+  background:
+    radial-gradient(circle at 50% 0, transparent 8px, var(--accent) 9px, transparent 10px),
+    linear-gradient(90deg, transparent, rgba(184, 151, 98, 0.8), transparent);
+  background-size: 28px 18px, 100% 1px;
+  background-position: center, center;
+  background-repeat: repeat-x, no-repeat;
+  opacity: 0.56;
+}
+
+.arch-frame {
+  border-radius: 999px 999px 28px 28px;
+}
+
+.section-pad {
+  padding-block: clamp(72px, 10vw, 132px);
+}
+
+.premium-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  gap: 10px;
+  border-radius: 999px;
+  padding: 0 22px;
+  font-weight: 750;
+  transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+.premium-button:hover {
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  color: var(--cream);
+  background: var(--primary);
+  box-shadow: 0 18px 40px rgba(18, 53, 44, 0.2);
+}
+
+.button-primary:hover {
+  background: #0f2b24;
+}
+
+.button-secondary {
+  color: var(--primary);
+  border: 1px solid rgba(18, 53, 44, 0.24);
+  background: rgba(255, 250, 240, 0.62);
+}
+
+.pattern-panel {
+  position: relative;
+}
+
+.pattern-panel::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: 0.13;
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 0 7px, var(--primary) 8px 9px, transparent 10px),
+    radial-gradient(circle at 0 0, transparent 0 15px, var(--accent) 16px 17px, transparent 18px);
+  background-size: 56px 56px, 112px 112px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

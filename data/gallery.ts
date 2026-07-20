@@ -1,0 +1,18 @@
+export const galleryImages = [
+  { src: "/henna1.jpg", width: 1440, height: 1920, alt: "Fine floral henna pattern on the hand.", span: "tall" },
+  { src: "/henna2.jpg", width: 2048, height: 2048, alt: "Symmetrical detailed henna design across both hands.", span: "square" },
+  { src: "/henna3.jpg", width: 1440, height: 1920, alt: "Detailed henna artwork with fingertip accents.", span: "tall" },
+  { src: "/henna4.jpg", width: 1536, height: 2048, alt: "Ornamental henna design with floral and lace-like detail.", span: "tall" },
+  { src: "/henna5.jpg", width: 1536, height: 2048, alt: "Celebration henna design with delicate wrist detailing.", span: "wide" },
+  { src: "/henna6.jpg", width: 1440, height: 1920, alt: "Elegant henna trail design on the hand.", span: "tall" },
+  { src: "/henna7.jpg", width: 1440, height: 1920, alt: "Traditional henna artwork with dense palm detailing.", span: "tall" },
+  { src: "/henna8.jpg", width: 1440, height: 1920, alt: "Modern floral henna design with open spacing.", span: "tall" },
+  { src: "/henna9.jpg", width: 1440, height: 1920, alt: "Intricate henna pattern with finger and wrist accents.", span: "tall" },
+  { src: "/henna10.jpg", width: 1536, height: 2048, alt: "Decorative henna composition with curved motifs.", span: "wide" },
+  { src: "/henna11.jpg", width: 1440, height: 1920, alt: "Detailed henna design with floral hand coverage.", span: "tall" },
+  { src: "/henna12.jpg", width: 1440, height: 1440, alt: "Square portfolio image showing balanced henna detailing.", span: "square" },
+  { src: "/henna13.jpg", width: 1900, height: 1900, alt: "Square henna portfolio design with refined ornament.", span: "square" },
+  { src: "/henna14.jpg", width: 960, height: 958, alt: "Close-up henna design with delicate pattern work.", span: "square" },
+  { src: "/henna15.jpg", width: 960, height: 958, alt: "Close-up henna artwork with compact floral detail.", span: "square" },
+  { src: "/henna16.jpg", width: 1242, height: 1242, alt: "Square henna artwork image with ornamental detailing.", span: "square" },
+] as const;
