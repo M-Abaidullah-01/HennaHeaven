@@ -1,21 +1,60 @@
+import Image from "next/image";
 import { siteConfig } from "@/lib/site-config";
+import { cx } from "@/lib/utils";
 
-export function BrandMark({ compact = false }: { compact?: boolean }) {
+type BrandMarkProps = {
+  compact?: boolean;
+  variant?: "horizontal" | "mark" | "light" | "primary";
+  className?: string;
+};
+
+const logoByVariant = {
+  horizontal: {
+    src: "/logo-horizontal.svg",
+    width: 248,
+    height: 54,
+    className: "h-auto w-[188px] sm:w-[212px] lg:w-[226px] xl:w-[238px]",
+  },
+  mark: {
+    src: "/logo-mark.svg",
+    width: 64,
+    height: 64,
+    className: "size-12",
+  },
+  light: {
+    src: "/logo-light.svg",
+    width: 260,
+    height: 309,
+    className: "h-auto w-[206px] sm:w-[230px]",
+  },
+  primary: {
+    src: "/logo-primary.svg",
+    width: 220,
+    height: 262,
+    className: "h-auto w-[170px] sm:w-[190px]",
+  },
+};
+
+export function BrandMark({
+  compact = false,
+  variant,
+  className,
+}: BrandMarkProps) {
+  const selected = logoByVariant[variant ?? (compact ? "mark" : "horizontal")];
+
   return (
-    <span className="inline-flex items-center gap-3" aria-label={siteConfig.brand}>
-      <span className="grid size-11 place-items-center rounded-full border border-[color:var(--accent)] bg-[color:var(--primary)] text-sm font-bold text-[color:var(--cream)] shadow-sm">
-        HH
-      </span>
-      {!compact && (
-        <span className="leading-none">
-          <span className="font-display block text-[1.35rem] font-semibold tracking-wide text-[color:var(--primary)]">
-            Henna Heaven
-          </span>
-          <span className="mt-1 block text-[0.65rem] font-bold uppercase tracking-[0.24em] text-[color:var(--muted)]">
-            By IFRA
-          </span>
-        </span>
-      )}
+    <span
+      className={cx(className ?? "inline-flex", "items-center")}
+      aria-label={siteConfig.brand}
+    >
+      <Image
+        src={selected.src}
+        width={selected.width}
+        height={selected.height}
+        unoptimized
+        alt={compact || variant === "mark" ? "Henna Heaven HH monogram logo" : "Henna Heaven logo"}
+        className={cx("block max-w-full object-contain", selected.className)}
+      />
     </span>
   );
 }

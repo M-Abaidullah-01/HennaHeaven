@@ -42,7 +42,8 @@ export function Header() {
       >
         <div className="container-shell flex items-center justify-between gap-6">
           <a href="#home" aria-label="Go to home">
-            <BrandMark />
+            <BrandMark className="hidden sm:inline-flex" />
+            <BrandMark compact className="sm:hidden" />
           </a>
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary navigation">
             {siteConfig.navigation.map((item) => (

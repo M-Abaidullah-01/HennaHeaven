@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 export function PageLoader() {
@@ -24,18 +25,20 @@ export function PageLoader() {
       exit={{ opacity: 0 }}
     >
       <motion.div
-        className="text-center"
-        initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease: "easeOut" }}
+        className="grid w-[min(76vw,330px)] place-items-center"
+        initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: 14 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="mx-auto mb-5 grid size-16 place-items-center rounded-full border border-[color:var(--accent)] font-bold">
-          HH
-        </div>
-        <div className="font-display text-4xl font-semibold">Henna Heaven 47</div>
-        <div className="mt-2 text-xs font-bold uppercase tracking-[0.26em] text-[color:var(--accent-soft)]">
-          By IFRA
-        </div>
+        <Image
+          src="/logo-dark.svg"
+          width={330}
+          height={392}
+          alt="Henna Heaven 47 professional henna artist logo"
+          priority
+          unoptimized
+          className="h-auto w-full object-contain"
+        />
       </motion.div>
     </motion.div>
   );

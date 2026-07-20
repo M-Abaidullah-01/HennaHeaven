@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" role="img" aria-labelledby="title desc">
+  <title id="title">Henna Heaven primary stacked logo</title>
+  <desc id="desc">The main stacked Henna Heaven logo with a forest green HH emblem, champagne gold ornaments, wordmark and professional henna artist descriptor.</desc>
+  <g transform="translate(160 54)">
+    <circle cx="160" cy="160" r="148" fill="#0E3B2E"/>
+    <circle cx="160" cy="160" r="134" fill="none" stroke="#D4AF37" stroke-width="7"/>
+    <circle cx="160" cy="160" r="121" fill="none" stroke="#F7F3EA" stroke-width="2" opacity=".7"/>
+    <g fill="#D4AF37" transform="translate(160 164) scale(.9) translate(-149 -143)">
+      <path d="M59 82h35v10l-8 4v36h43V96l-8-4V82h35v10l-8 4v94l8 4v10h-35v-10l8-4v-42H86v42l8 4v10H59v-10l8-4V96l-8-4V82Z"/>
+      <path d="M142 82h35v10l-8 4v36h43V96l-8-4V82h35v10l-8 4v94l8 4v10h-35v-10l8-4v-42h-43v42l8 4v10h-35v-10l8-4V96l-8-4V82Z"/>
+    </g>
+    <g fill="none" stroke="#D4AF37" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+      <path d="M160 46c-9 11-17 22-17 33 0 9 7 15 17 21 10-6 17-12 17-21 0-11-8-22-17-33Z"/>
+      <path d="M139 86c-17-1-30 5-40 20 19 1 34-4 47-16M181 86c17-1 30 5 40 20-19 1-34-4-47-16"/>
+      <path d="M160 274c9-11 17-22 17-33 0-9-7-15-17-21-10 6-17 12-17 21 0 11 8 22 17 33Z"/>
+      <path d="M139 234c-17 1-30-5-40-20 19-1 34 4 47 16M181 234c17 1 30-5 40-20-19-1-34 4-47 16"/>
+      <path d="M58 160c13-8 25-8 36 0M226 160c13-8 25-8 36 0"/>
+    </g>
+  </g>
+  <text x="320" y="492" text-anchor="middle" fill="#123F34" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="600" letter-spacing="2">Henna Heaven</text>
+  <g fill="none" stroke="#D4AF37" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <path d="M235 555h62M343 555h62"/>
+    <path d="M320 536c-8 8-13 14-13 21s6 10 13 14c7-4 13-7 13-14s-5-13-13-21Z"/>
+    <path d="M303 560c-10-2-19 1-26 10M337 560c10-2 19 1 26 10"/>
+  </g>
+  <text x="320" y="620" text-anchor="middle" fill="#0E3B2E" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="9">PROFESSIONAL HENNA ARTIST</text>
+  <text x="320" y="682" text-anchor="middle" fill="#D4AF37" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-weight="700">47</text>
+</svg>

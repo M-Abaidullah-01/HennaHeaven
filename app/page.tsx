@@ -3,6 +3,7 @@ import { CalendarCheck, MapPin, MessageCircle, Sparkles } from "lucide-react";
 import { Header } from "@/components/header";
 import { BotanicalDivider } from "@/components/ornaments";
 import { PortfolioGallery } from "@/components/sections/portfolio-gallery";
+import { BrandMark } from "@/components/ui/brand-mark";
 import { PageLoader } from "@/components/ui/page-loader";
 import { Reveal } from "@/components/ui/reveal";
 import { SocialLinks } from "@/components/ui/social-links";
@@ -325,9 +326,9 @@ function Footer() {
   return (
     <footer className="border-t border-[color:var(--border)] bg-[color:var(--cream)] py-12">
       <div className="container-shell grid gap-10 lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
-        <div>
-          <p className="font-display text-4xl font-semibold text-[color:var(--primary)]">{siteConfig.shortBrand}</p>
-          <p className="mt-3 max-w-sm leading-7 text-[color:var(--muted)]">
+        <div className="pt-1">
+          <BrandMark variant="light" />
+          <p className="mt-6 max-w-sm leading-7 text-[color:var(--muted)]">
             {siteConfig.businessType}. Available in Pakistan and UAE.
           </p>
         </div>

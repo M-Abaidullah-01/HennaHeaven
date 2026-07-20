@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Henna Heaven favicon</title>
+  <desc id="desc">A simplified HH monogram in champagne gold on a forest green circle.</desc>
+  <circle cx="32" cy="32" r="30" fill="#0E3B2E"/>
+  <circle cx="32" cy="32" r="26" fill="none" stroke="#D4AF37" stroke-width="2"/>
+  <g fill="#D4AF37" transform="translate(32 32) scale(.9) translate(-34 -32)">
+    <path d="M13 18h12v3l-3 1v8h9v-8l-3-1v-3h12v3l-3 1v20l3 1v3H28v-3l3-1v-8h-9v8l3 1v3H13v-3l3-1V22l-3-1v-3Z"/>
+    <path d="M28 18h12v3l-3 1v8h9v-8l-3-1v-3h12v3l-3 1v20l3 1v3H43v-3l3-1v-8h-9v8l3 1v3H28v-3l3-1V22l-3-1v-3Z"/>
+  </g>
+</svg>

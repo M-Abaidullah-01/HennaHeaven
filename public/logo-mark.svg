@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Henna Heaven HH monogram mark</title>
+  <desc id="desc">A circular deep forest green emblem with a champagne gold HH monogram and minimal henna-inspired ornaments.</desc>
+  <circle cx="128" cy="128" r="118" fill="#0E3B2E"/>
+  <circle cx="128" cy="128" r="105" fill="none" stroke="#D4AF37" stroke-width="6"/>
+  <circle cx="128" cy="128" r="94" fill="none" stroke="#F7F3EA" stroke-width="2" opacity=".75"/>
+  <g fill="#D4AF37" transform="translate(128 143) scale(.9) translate(-149 -143)">
+    <path d="M59 82h35v10l-8 4v36h43V96l-8-4V82h35v10l-8 4v94l8 4v10h-35v-10l8-4v-42H86v42l8 4v10H59v-10l8-4V96l-8-4V82Z"/>
+    <path d="M142 82h35v10l-8 4v36h43V96l-8-4V82h35v10l-8 4v94l8 4v10h-35v-10l8-4v-42h-43v42l8 4v10h-35v-10l8-4V96l-8-4V82Z" opacity=".98"/>
+  </g>
+  <g fill="none" stroke="#D4AF37" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <path d="M128 40c-7 9-13 18-13 27 0 7 5 11 13 16 8-5 13-9 13-16 0-9-6-18-13-27Z"/>
+    <path d="M112 71c-13-1-23 4-30 16 15 1 26-3 36-13M144 71c13-1 23 4 30 16-15 1-26-3-36-13"/>
+    <path d="M128 216c7-9 13-18 13-27 0-7-5-11-13-16-8 5-13 9-13 16 0 9 6 18 13 27Z"/>
+    <path d="M112 185c-13 1-23-4-30-16 15-1 26 3 36 13M144 185c13 1 23-4 30-16-15-1-26 3-36 13"/>
+  </g>
+</svg>
